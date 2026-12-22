@@ -37,9 +37,8 @@ jobs:
           tagName: 'v1.0.0'
           releaseName: 'NO73S v1.0.0'
           releaseBody: 'Release of NO73S app with new app icon'
-          projectPath: './src'
+          projectPath: '.'
           distPath: './dist'
-          iconPath: 'src-tauri/icons/icon.ico'
 
       - name: 📊 Publish Release
         uses: softprops/action-gh-release@v2
