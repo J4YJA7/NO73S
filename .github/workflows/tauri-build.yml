@@ -34,11 +34,12 @@ jobs:
       - name: 🦀 Install Tauri CLI
         uses: tauri-apps/tauri-action@v0
         with:
-          tag: 'v1.0.0'
-          release-name: 'NO73S v1.0.0'
-          release-body: 'Release of NO73S app with new app icon'
-          categories: 'games;productivity'
-          filename: 'NO73S'
+          tagName: 'v1.0.0'
+          releaseName: 'NO73S v1.0.0'
+          releaseBody: 'Release of NO73S app with new app icon'
+          projectPath: './src'
+          distPath: './dist'
+          iconPath: 'icons/icon.ico'
 
       - name: 📊 Publish Release
         uses: softprops/action-gh-release@v2
