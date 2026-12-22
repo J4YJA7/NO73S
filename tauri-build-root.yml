@@ -1,0 +1,54 @@
+name: Tauri Build & Release
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build for macOS and Windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: 🛠️ Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 📦 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📥 Install dependencies
+        run: |
+          cd src
+          npm install
+
+      - name: 🦀 Install Tauri CLI
+        uses: tauri-apps/tauri-action@v0
+        with:
+          tag: 'v1.0.0'
+          release-name: 'NO73S v1.0.0'
+          release-body: 'Release of NO73S app with new app icon'
+          categories: 'games;productivity'
+          filename: 'NO73S'
+
+      - name: 📊 Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: "NO73S v${{ github.run_number }}"
+          files: |
+            dist/NO73S.app/Contents/MacOS/usersm2documentsno73s
+            dist/NO73S.app/Contents/Resources/icon.icns
+            dist/NO73S.zip
+            dist/NO73S.dmg
+          draft: true
+          prerelease: false
