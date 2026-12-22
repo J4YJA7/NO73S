@@ -1,0 +1,56 @@
+name: Tauri Build & Release (Windows)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build for Windows
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: 🛠️ Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 📦 Install NuGet
+        uses: microsoft/setup-nuget@v2
+        with:
+          package-versions: 'nuget.exe/6.8.0'
+
+      - name: 📦 Install dependencies
+        shell: powershell.exe
+        run: |
+          choco install visualstudio2022enterprise --parameters --includeOptional --includeRecommended -y
+
+      - name: 📥 Install dependencies
+        run: |
+          cd src
+          npm install
+
+      - name: 🦀 Install Tauri CLI
+        uses: tauri-apps/tauri-action@v0
+        with:
+          tagName: 'v1.0.0'
+          releaseName: 'NO73S v1.0.0'
+          releaseBody: 'Release of NO73S app with new app icon'
+          projectPath: '.'
+          distPath: './dist'
+
+      - name: 📊 Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: "NO73S v${{ github.run_number }}"
+          files: |
+            windows/NO73S Setup x.x.exe
+          draft: true
+          prerelease: false
